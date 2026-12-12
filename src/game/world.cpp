@@ -584,7 +584,7 @@ FVec3 World::Move(const FVec3 &from, const FVec3 &to, const Float radius) const
 Int32 World::Scan(const FVec3 &origin, Effects &effects)
 {
     constexpr Float SCAN_RADIUS = 20.0f;
-    effects.Spawn(origin + FVec3{0.0f, 0.4f, 0.0f}, FVec3{0.3f, 0.95f, 1.0f}, 1.0f, SCAN_RADIUS * 2.0f, 0.9f, Shape::Ring);
+    effects.Spawn(origin + FVec3{0.0f, 0.4f, 0.0f}, FVec3{0.3f, 0.95f, 1.0f}, 1.0f, SCAN_RADIUS * 2.0f, 0.9f, Shape::ThinRing);
     effects.Spawn(origin + FVec3{0.0f, 1.2f, 0.0f}, FVec3{0.3f, 0.95f, 1.0f}, 0.4f, 2.5f, 0.35f);
     Int32 revealed = 0;
     for (DigSite &site : digSites)

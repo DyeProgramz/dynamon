@@ -1006,7 +1006,7 @@ void GameScene::DrawLabWindow()
             {
                 ImGui::TextWrapped("You have no Dynamon yet.");
             }
-            ImGui::BeginChild("creature_list", ImVec2(210.0f, 0.0f), ImGuiChildFlags_Borders);
+            ImGui::BeginChild("creature_list", ImVec2(210.0f, -60.0f), ImGuiChildFlags_Borders);
             for (size_t i = 0; i < state.creatures.size(); ++i)
             {
                 const Creature &creature = state.creatures[i];
@@ -1037,7 +1037,7 @@ void GameScene::DrawLabWindow()
             }
             ImGui::EndChild();
             ImGui::SameLine();
-            ImGui::BeginChild("creature_detail", ImVec2(0.0f, 0.0f));
+            ImGui::BeginChild("creature_detail", ImVec2(0.0f, -60.0f));
             if (labSelected >= 0 && labSelected < static_cast<Int32>(state.creatures.size()))
             {
                 Creature &creature = state.creatures[static_cast<size_t>(labSelected)];

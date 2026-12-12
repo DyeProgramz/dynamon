@@ -14,6 +14,7 @@ enum class Shape
     Cone,
     Dome,  // inside-out sphere for the sky
     Ring,  // flat torus lying on the XZ plane
+    ThinRing,  // same with a thin tube, for large rings
     Count
 };
 

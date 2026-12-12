@@ -1,0 +1,30 @@
+{
+  "name": "PointLight",
+  "properties": {
+    "ambient": {
+      "type": "FVec3"
+    },
+    "diffuse": {
+      "type": "FVec3"
+    },
+    "specular": {
+      "type": "FVec3"
+    },
+    "constant": {
+      "type": "Float"
+    },
+    "linear": {
+      "type": "Float"
+    },
+    "quadratic": {
+      "type": "Float"
+    },
+    "range": {
+      "type": "Float"
+    }
+  },
+   "includes":[
+      "platform/types.h",
+      "primitive/fvec3.h"
+   ]
+}

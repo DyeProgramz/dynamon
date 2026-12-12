@@ -1,0 +1,36 @@
+{
+   "name":"SpriteAnimator",
+   "properties":{
+      "animation":{
+         "type":"Char",
+         "array_count": 64
+      },
+      "playing":{
+         "type":"Bool",
+         "default": "true"
+      },
+      "speed":{
+         "type":"Float",
+         "default": "1"
+      },
+      "time":{
+         "type":"Float",
+         "default": "0"
+      },
+      "finished":{
+         "type":"Bool",
+         "default": "false"
+      },
+      "animationIndex":{
+         "type":"Int32",
+         "default": "-1"
+      },
+      "resolvedAnimationHash":{
+         "type":"UInt32",
+         "default": "0"
+      }
+   },
+   "includes":[
+      "platform/types.h"
+   ]
+}

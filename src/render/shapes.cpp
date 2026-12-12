@@ -64,7 +64,8 @@ void AddQuad(
     vertices.push_back({b, normal, {1, 0}, t});
     vertices.push_back({c, normal, {1, 1}, t});
     vertices.push_back({d, normal, {0, 1}, t});
-    indices.insert(indices.end(), {base, base + 2, base + 1, base, base + 3, base + 2});
+    // evogine treats clockwise-seen-from-outside as front facing (see its sphere winding)
+    indices.insert(indices.end(), {base, base + 1, base + 2, base, base + 2, base + 3});
 }
 
 resource::AssetProxy<resource::Mesh> BuildBox()
@@ -157,7 +158,7 @@ resource::AssetProxy<resource::Mesh> BuildCylinder(const std::string &name, cons
         const UInt32 b = a + 1;
         const UInt32 c = a + 3;
         const UInt32 d = a + 2;
-        i.insert(i.end(), {a, c, b, a, d, c});
+        i.insert(i.end(), {a, b, c, a, c, d});
     }
     // caps
     const auto add_cap = [&](const Float y, const Float radius, const Float ny)
@@ -181,11 +182,11 @@ resource::AssetProxy<resource::Mesh> BuildCylinder(const std::string &name, cons
         {
             if (ny > 0)
             {
-                i.insert(i.end(), {center, center + 1 + s, center + 2 + s});
+                i.insert(i.end(), {center, center + 2 + s, center + 1 + s});
             }
             else
             {
-                i.insert(i.end(), {center, center + 2 + s, center + 1 + s});
+                i.insert(i.end(), {center, center + 1 + s, center + 2 + s});
             }
         }
     };
@@ -194,12 +195,11 @@ resource::AssetProxy<resource::Mesh> BuildCylinder(const std::string &name, cons
     return Upload(name, v, i);
 }
 
-resource::AssetProxy<resource::Mesh> BuildRing()
+resource::AssetProxy<resource::Mesh> BuildRing(const std::string &name, const Float minor)
 {
     constexpr UInt32 SEG = 48;
     constexpr UInt32 TUBE = 8;
     const Float major = 0.5f;
-    const Float minor = 0.04f;
     std::vector<Vertex> v;
     std::vector<UInt32> i;
     for (UInt32 s = 0; s <= SEG; ++s)
@@ -227,7 +227,7 @@ resource::AssetProxy<resource::Mesh> BuildRing()
             i.insert(i.end(), {a, b, c, a, c, d});
         }
     }
-    return Upload("dynamon_ring", v, i);
+    return Upload(name, v, i);
 }
 
 struct SharedTextures
@@ -300,7 +300,8 @@ void InitializeShapes()
     shapes[static_cast<size_t>(Shape::Cylinder)] = BuildCylinder("dynamon_cylinder", 0.5f);
     shapes[static_cast<size_t>(Shape::Cone)] = BuildCylinder("dynamon_cone", 0.0f);
     shapes[static_cast<size_t>(Shape::Dome)] = BuildSphere("dynamon_dome", true);
-    shapes[static_cast<size_t>(Shape::Ring)] = BuildRing();
+    shapes[static_cast<size_t>(Shape::Ring)] = BuildRing("dynamon_ring", 0.04f);
+    shapes[static_cast<size_t>(Shape::ThinRing)] = BuildRing("dynamon_thin_ring", 0.006f);
 }
 
 resource::AssetProxy<resource::Mesh> GetShape(const Shape shape)

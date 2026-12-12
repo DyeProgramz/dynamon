@@ -1,0 +1,32 @@
+{
+  "name": "SpotLight",
+  "properties": {
+    "cuttOff": {
+      "type": "Float"
+    },
+    "outerCutOff": {
+      "type": "Float"
+    },
+    "ambient": {
+      "type": "FVec3"
+    },
+    "diffuse": {
+      "type": "FVec3"
+    },
+    "specular": {
+      "type": "FVec3"
+    },
+    "constant": {
+      "type": "Float"
+    },
+    "linear": {
+      "type": "Float"
+    },
+    "quadratic": {
+      "type": "Float"
+    }
+  },
+   "includes":[
+      "platform/types.h"
+	]
+}

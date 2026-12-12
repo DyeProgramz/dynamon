@@ -162,15 +162,15 @@ void Battle::Start(
 
     arenaRing.Create(scene);
     arenaRing.AddPart(
-        render::Shape::Ring, render::MaterialDesc{FVec3{0.85f, 0.3f, 1.0f}, 2.5f, 0.4f, 0.0f},
-        FVec3{0.0f, 0.15f, 0.0f}, FVec3{1.0f, 0.4f, 1.0f}
+        render::Shape::ThinRing, render::MaterialDesc{FVec3{0.85f, 0.3f, 1.0f}, 2.5f, 0.4f, 0.0f},
+        FVec3{0.0f, 0.01f, 0.0f}, FVec3{1.0f, 1.0f, 1.0f}
     );
     for (Int32 i = 0; i < 16; ++i)
     {
         const Float a = static_cast<Float>(i) / 16.0f * 2.0f * math::PI;
         arenaRing.AddPart(
             render::Shape::Cylinder, render::MaterialDesc{FVec3{0.85f, 0.3f, 1.0f}, 2.0f, 0.4f, 0.0f},
-            FVec3{std::cos(a) * 0.5f, 0.06f, std::sin(a) * 0.5f}, FVec3{0.012f, 0.12f, 0.012f},
+            FVec3{std::cos(a) * 0.5f, 0.035f, std::sin(a) * 0.5f}, FVec3{0.006f, 0.07f, 0.006f},
             render::Anim::Pulse, a, 1.5f
         );
     }
@@ -657,7 +657,7 @@ void Battle::UpdatePartner(Fighter &fighter, const Int32 index, const Float elap
                         Damage(fighter, other, 2.3f);
                     }
                 }
-                effects->Spawn(center + FVec3{0.0f, 0.3f, 0.0f}, GetElementColor(fighter.element), 1.0f, 8.0f, 0.4f, render::Shape::Ring);
+                effects->Spawn(center + FVec3{0.0f, 0.3f, 0.0f}, GetElementColor(fighter.element), 1.0f, 8.0f, 0.4f, render::Shape::ThinRing);
                 shake = std::max(shake, 0.35f);
             }
             else
@@ -811,7 +811,7 @@ void Battle::UpdateEnemy(Fighter &fighter, const Int32 index, const Float elapse
                         Damage(fighter, other, 1.6f);
                     }
                 }
-                effects->Spawn(fighter.position + FVec3{0.0f, 0.3f, 0.0f}, FVec3{0.95f, 0.2f, 0.7f}, 1.0f, 12.0f, 0.5f, render::Shape::Ring);
+                effects->Spawn(fighter.position + FVec3{0.0f, 0.3f, 0.0f}, FVec3{0.95f, 0.2f, 0.7f}, 1.0f, 12.0f, 0.5f, render::Shape::ThinRing);
                 effects->Burst(fighter.position + FVec3{0.0f, 0.5f, 0.0f}, FVec3{0.6f, 0.2f, 0.8f}, 16, 1.6f);
                 shake = 0.6f;
                 fighter.state = FighterState::Recover;
@@ -937,7 +937,7 @@ void Battle::StartSurge()
         }
         partner.chargedAttack = false;
         const FVec3 color = GetElementColor(partner.element);
-        effects->Spawn(center + FVec3{0.0f, 0.5f, 0.0f}, color, 1.0f, SURGE_RADIUS * 2.2f, 0.7f, render::Shape::Ring);
+        effects->Spawn(center + FVec3{0.0f, 0.5f, 0.0f}, color, 1.0f, SURGE_RADIUS * 2.2f, 0.7f, render::Shape::ThinRing);
         effects->Spawn(center + FVec3{0.0f, 1.5f, 0.0f}, color, 0.5f, 5.0f, 0.5f);
         effects->Burst(center + FVec3{0.0f, 1.0f, 0.0f}, color, 24, 2.0f);
     }

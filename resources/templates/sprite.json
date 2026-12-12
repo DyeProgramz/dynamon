@@ -1,0 +1,50 @@
+{
+   "name":"Sprite",
+   "properties":{
+      "atlas":{
+         "type":"Char",
+         "array_count": 128
+      },
+      "sprite":{
+         "type":"Char",
+         "array_count": 64
+      },
+      "pixelsPerUnit":{
+         "type":"Float",
+         "default": "1"
+      },
+      "tint":{
+         "type":"FVec4",
+         "default": "1,1,1,1"
+      },
+      "flipX":{
+         "type":"Bool",
+         "default": "false"
+      },
+      "flipY":{
+         "type":"Bool",
+         "default": "false"
+      },
+      "atlasAsset":{
+         "type":"resource::AssetProxy<resource::SpriteAtlas>"
+      },
+      "material":{
+         "type":"resource::AssetProxy<resource::Material>"
+      },
+      "loadedAtlasHash":{
+         "type":"UInt32",
+         "default": "0"
+      },
+      "spriteIndex":{
+         "type":"Int32",
+         "default": "-1"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "primitive/fvec4.h",
+      "resource/asset_proxy.h",
+      "resource/material.h",
+      "resource/sprite_atlas.h"
+   ]
+}
