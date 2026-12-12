@@ -1,0 +1,7 @@
+{
+    "ecs": {
+        "max_entities": 4000,
+        "max_components": 128,
+        "max_transform_hierarchy_depth": 64
+    }
+}
