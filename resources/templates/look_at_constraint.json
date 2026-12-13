@@ -1,0 +1,43 @@
+{
+   "name":"LookAtConstraint",
+   "properties":{
+      "target":{
+         "type":"ecs::EntityID",
+         "default": "ecs::INVALID_ENTITY_ID"
+      },
+      "targetPosition":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "forwardAxis":{
+         "type":"FVec3",
+         "default": "0,0,1"
+      },
+      "maxAngleDegrees":{
+         "type":"Float",
+         "default": "180"
+      },
+      "weight":{
+         "type":"Float",
+         "default": "1"
+      },
+      "isSolved":{
+         "type":"Bool",
+         "default": "false"
+      },
+      "poseRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      },
+      "solvedRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "ecs/core/types.h",
+      "primitive/fvec3.h",
+      "primitive/quat.h"
+   ]
+}

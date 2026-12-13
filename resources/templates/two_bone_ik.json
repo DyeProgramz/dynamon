@@ -1,0 +1,67 @@
+{
+   "name":"TwoBoneIk",
+   "properties":{
+      "rootBone":{
+         "type":"ecs::EntityID",
+         "default": "ecs::INVALID_ENTITY_ID"
+      },
+      "midBone":{
+         "type":"ecs::EntityID",
+         "default": "ecs::INVALID_ENTITY_ID"
+      },
+      "target":{
+         "type":"ecs::EntityID",
+         "default": "ecs::INVALID_ENTITY_ID"
+      },
+      "targetPosition":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "poleTarget":{
+         "type":"ecs::EntityID",
+         "default": "ecs::INVALID_ENTITY_ID"
+      },
+      "weight":{
+         "type":"Float",
+         "default": "1"
+      },
+      "keepEndRotation":{
+         "type":"Bool",
+         "default": "true"
+      },
+      "isSolved":{
+         "type":"Bool",
+         "default": "false"
+      },
+      "rootPoseRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      },
+      "midPoseRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      },
+      "endPoseRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      },
+      "rootSolvedRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      },
+      "midSolvedRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      },
+      "endSolvedRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "ecs/core/types.h",
+      "primitive/fvec3.h",
+      "primitive/quat.h"
+   ]
+}

@@ -1,0 +1,21 @@
+{
+   "name":"ShadowCaster2D",
+   "properties":{
+      "halfExtents":{
+         "type":"FVec2",
+         "default": "0.5f,0.5f"
+      },
+      "center":{
+         "type":"FVec2",
+         "default": "0.0f,0.0f"
+      },
+      "useCollider":{
+         "type":"Bool",
+         "default": "true"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "primitive/fvec2.h"
+   ]
+}

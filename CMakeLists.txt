@@ -1,7 +1,10 @@
 cmake_minimum_required(VERSION 3.28)
 
-# Path to the evogine engine checkout
-set(EVOGINE_DIR "${CMAKE_CURRENT_LIST_DIR}/../evogine" CACHE PATH "evogine engine root")
+# evogine is a git submodule (git submodule update --init --recursive)
+set(EVOGINE_DIR "${CMAKE_CURRENT_LIST_DIR}/evogine" CACHE PATH "evogine engine root")
+if (NOT EXISTS "${EVOGINE_DIR}/src/cmake/evogine.cmake")
+    message(FATAL_ERROR "evogine not found at ${EVOGINE_DIR}: run git submodule update --init --recursive")
+endif ()
 
 include(${EVOGINE_DIR}/src/cmake/evogine.cmake)
 include(${EVOGINE_DIR}/src/cmake/cmake.cmake)
@@ -27,37 +30,39 @@ set(NLOHMANNJSON_EXTENSION_ENABLED ON CACHE BOOL "Enable feature" FORCE)
 set(SDL_EXTENSION_ENABLED ON CACHE BOOL "Enable feature" FORCE)
 set(FASTGLTF_EXTENSION_ENABLED ON CACHE BOOL "Enable feature" FORCE)
 set(STB_EXTENSION_ENABLED ON CACHE BOOL "Enable feature" FORCE)
-# The engine's ImGui hook is disabled upstream (#if 0); the game builds its own ImGui below.
-set(IMGUI_EXTENSION_ENABLED OFF CACHE BOOL "Enable feature" FORCE)
+# HUD and menus are Dear ImGui, drawn by the engine's ImGui overlay pass
+set(IMGUI_EXTENSION_ENABLED ON CACHE BOOL "Enable feature" FORCE)
 set(UTILS_ENABLED ON CACHE BOOL "Enable feature" FORCE)
 set(INPUT_ENABLED ON CACHE BOOL "Enable feature" FORCE)
 add_subdirectory(${EVOGINE_DIR}/src engine_build)
 
 target_link_libraries(dynamon PRIVATE evogine)
-
-# Dear ImGui for the HUD and menus, built here so the engine stays untouched.
-# Only the OpenGL3 renderer backend is used; input is fed from evogine's input manager.
-set(IMGUI_DIR ${EVOGINE_DIR}/thirdparty/imgui)
-add_library(dynamon_imgui STATIC
-    ${IMGUI_DIR}/imgui.cpp
-    ${IMGUI_DIR}/imgui_draw.cpp
-    ${IMGUI_DIR}/imgui_widgets.cpp
-    ${IMGUI_DIR}/imgui_tables.cpp
-    ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
-)
-target_include_directories(dynamon_imgui PUBLIC ${IMGUI_DIR} ${IMGUI_DIR}/backends)
-target_link_libraries(dynamon_imgui PUBLIC ${CMAKE_DL_LIBS})
-target_link_libraries(dynamon PRIVATE dynamon_imgui)
 target_compile_definitions(dynamon PRIVATE DYNAMON_RESOURCE_DIR="${CMAKE_CURRENT_LIST_DIR}/resources")
 ADD_RESOURCE_PATH("game,${CMAKE_CURRENT_LIST_DIR}/resources")
 GENERATE_SHADER_CACHE()
 GENERATE_RESOURCE_HEADER()
 generate_components()
 GENERATE_ECS_HEADER()
+if (EMSCRIPTEN)
+    # All meshes are generated in code; the only textures are the engine's 1x1 defaults
+    # and its LUT. Preload them as they are instead of converting them to KTX2.
+    set(EVOGINE_STAGE_PROFILE "" CACHE FILEPATH "Stage profile" FORCE)
+endif ()
+# DISTRIBUTION builds a self-contained folder: dist/ on Linux, a web page on Emscripten
+EVOGINE_ADD_STAGING(${APPLICATION_TARGET} DISTRIBUTION)
 
-add_custom_command(TARGET dynamon POST_BUILD
+if (EMSCRIPTEN)
+    # Dynamon's own loading page; given after the engine's shell so it takes precedence
+    target_link_options(dynamon PRIVATE
+        "SHELL:--shell-file \"${CMAKE_CURRENT_LIST_DIR}/web/shell.html\""
+        "-sINITIAL_MEMORY=134217728"
+    )
+    set_property(TARGET dynamon APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/web/shell.html")
+else ()
+    add_custom_command(TARGET dynamon POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy -t
         $<TARGET_FILE_DIR:dynamon>
         $<TARGET_RUNTIME_DLLS:dynamon>
         COMMAND_EXPAND_LISTS
-)
+    )
+endif ()

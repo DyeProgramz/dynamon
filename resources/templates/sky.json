@@ -1,0 +1,58 @@
+{
+   "name":"Sky",
+   "properties":{
+      "mode":{
+         "type":"graphics::SkyMode",
+         "default":"graphics::SkyMode::Procedural"
+      },
+      "zenithColor":{
+         "type":"FVec3",
+         "default":"0.12f, 0.3f, 0.75f"
+      },
+      "horizonColor":{
+         "type":"FVec3",
+         "default":"0.6f, 0.75f, 0.95f"
+      },
+      "groundColor":{
+         "type":"FVec3",
+         "default":"0.25f, 0.22f, 0.2f"
+      },
+      "directionToSun":{
+         "type":"FVec3"
+      },
+      "sunColor":{
+         "type":"FVec3",
+         "default":"1.0f, 0.95f, 0.85f"
+      },
+      "sunIntensity":{
+         "type":"Float",
+         "default":"50.0f"
+      },
+      "sunAngularRadiusDegrees":{
+         "type":"Float",
+         "default":"1.0f"
+      },
+      "intensity":{
+         "type":"Float",
+         "default":"1.0f"
+      },
+      "ambientIntensity":{
+         "type":"Float",
+         "default":"1.0f"
+      },
+      "cubeMap":{
+         "type":"resource::AssetProxy<resource::CubeMap>"
+      },
+      "equirectangularTexture":{
+         "type":"resource::AssetProxy<resource::Texture>"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "primitive/fvec3.h",
+      "graphics/sky_mode.h",
+      "resource/asset_proxy.h",
+      "resource/cubemap.h",
+      "resource/texture.h"
+   ]
+}

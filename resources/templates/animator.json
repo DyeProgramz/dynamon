@@ -15,10 +15,17 @@
      },
      "jointInfos":{
        "type":"std::vector<std::pair<ecs::EntityID, Mat4>>"
+     },
+     "layers":{
+       "type":"std::vector<graphics::AnimatorLayer>"
+     },
+     "bindPose":{
+       "type":"graphics::AnimationPose"
      }
    },
    "includes":[
 	  "ecs/core/types.h",
+	  "graphics/animation_blend.h",
 	  "resource/asset_proxy.h",
 	  "resource/material.h",
 	  "map",

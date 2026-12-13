@@ -1,0 +1,103 @@
+{
+   "name":"CameraController",
+   "properties":{
+      "target":{
+         "type":"UInt64",
+         "default": "INVALID_ENTITY_ID"
+      },
+      "offset":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "followSpeed":{
+         "type":"Float",
+         "default": "5.0f"
+      },
+      "deadZone":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "lookAheadSeconds":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "lookAheadMaxDistance":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "lookAheadSpeed":{
+         "type":"Float",
+         "default": "3.0f"
+      },
+      "boundsMin":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "boundsMax":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "shake":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "shakeDecay":{
+         "type":"Float",
+         "default": "1.0f"
+      },
+      "shakeMaxOffset":{
+         "type":"FVec3",
+         "default": "0.5,0.5,0.5"
+      },
+      "shakeMaxRollDegrees":{
+         "type":"Float",
+         "default": "5.0f"
+      },
+      "shakeFrequency":{
+         "type":"Float",
+         "default": "15.0f"
+      },
+      "zoom":{
+         "type":"Float",
+         "default": "1.0f"
+      },
+      "targetZoom":{
+         "type":"Float",
+         "default": "1.0f"
+      },
+      "zoomSpeed":{
+         "type":"Float",
+         "default": "5.0f"
+      },
+      "focus":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "lookAheadOffset":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "previousTargetPosition":{
+         "type":"FVec3",
+         "default": "0,0,0"
+      },
+      "baseRotation":{
+         "type":"Quat",
+         "default": "0,0,0,1"
+      },
+      "shakeTime":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "isInitialized":{
+         "type":"Bool",
+         "default": "false"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "ecs/core/types.h",
+      "primitive/fvec3.h",
+      "primitive/quat.h"
+   ]
+}

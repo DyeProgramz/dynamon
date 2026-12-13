@@ -1,0 +1,12 @@
+{
+   "name":"LightProfile",
+   "properties":{
+      "profile":{
+         "type":"resource::AssetProxy<resource::IESProfile>"
+      }
+   },
+   "includes":[
+	  "resource/asset_proxy.h",
+	  "resource/ies_profile.h"
+	]
+}

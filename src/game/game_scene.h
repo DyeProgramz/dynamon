@@ -1,5 +1,5 @@
 #pragma once
-#include "ecs/core/ecs_scene.h"
+#include "ecs/core/scene_runner.h"
 #include "ecs/core/types.h"
 #include "game/battle.h"
 #include "game/common.h"
@@ -44,7 +44,7 @@ enum Objective : Int32
     OBJECTIVE_COUNT
 };
 
-class GameScene final : public ecs::ECSScene
+class GameScene final : public ecs::SceneRunner
 {
   public:
     explicit GameScene(ecs::Scene *scene);

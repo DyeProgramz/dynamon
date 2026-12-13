@@ -1,0 +1,30 @@
+{
+   "name":"Decal",
+   "properties":{
+      "texture":{
+         "type":"resource::AssetProxy<resource::Texture>"
+      },
+      "color":{
+         "type":"FVec4",
+         "default": "1,1,1,1"
+      },
+      "lifetime":{
+         "type":"Float",
+         "default": "0"
+      },
+      "fadeDuration":{
+         "type":"Float",
+         "default": "0"
+      },
+      "age":{
+         "type":"Float",
+         "default": "0"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "primitive/fvec4.h",
+      "resource/asset_proxy.h",
+      "resource/texture.h"
+   ]
+}

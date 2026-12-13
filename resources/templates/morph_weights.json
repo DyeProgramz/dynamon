@@ -1,0 +1,15 @@
+{
+   "name":"MorphWeights",
+   "properties":{
+      "weights":{
+         "type":"std::vector<Float>"
+      },
+      "meshEntities":{
+         "type":"std::vector<ecs::EntityID>"
+      }
+   },
+   "includes":[
+	  "ecs/core/types.h",
+	  "vector"
+	]
+}

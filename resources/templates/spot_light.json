@@ -24,6 +24,17 @@
     },
     "quadratic": {
       "type": "Float"
+    },
+    "range": {
+      "type": "Float"
+    },
+    "castShadows": {
+      "type": "Bool",
+      "default": "true"
+    },
+    "shadowResolution": {
+      "type": "Int32",
+      "default": "512"
     }
   },
    "includes":[

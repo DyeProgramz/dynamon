@@ -1,0 +1,33 @@
+{
+   "name":"PointLight2D",
+   "properties":{
+      "color":{
+         "type":"FVec3",
+         "default": "1,1,1"
+      },
+      "intensity":{
+         "type":"Float",
+         "default": "1"
+      },
+      "radius":{
+         "type":"Float",
+         "default": "5"
+      },
+      "height":{
+         "type":"Float",
+         "default": "1"
+      },
+      "falloff":{
+         "type":"Float",
+         "default": "1"
+      },
+      "castsShadows":{
+         "type":"Bool",
+         "default": "true"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "primitive/fvec3.h"
+   ]
+}

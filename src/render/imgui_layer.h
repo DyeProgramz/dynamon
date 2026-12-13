@@ -5,9 +5,8 @@ struct ImFont;
 
 namespace dynamon::render
 {
-// Sets up Dear ImGui on the engine's OpenGL context and appends a render pass that
-// draws it on top of everything. Call once, after the engine's render pipeline exists
-// (that is, from the first scene update). ImGui calls are valid from the next frame.
+// Adds the game's fonts and style to evogine's ImGui context. Safe to call every
+// update; it does the work once, as soon as the engine has created the context.
 void InitializeImGui();
 [[nodiscard]]
 Bool IsImGuiReady();

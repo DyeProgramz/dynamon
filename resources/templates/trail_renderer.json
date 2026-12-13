@@ -1,0 +1,68 @@
+{
+   "name":"TrailRenderer",
+   "properties":{
+      "time":{
+         "type":"Float",
+         "default": "1"
+      },
+      "minVertexDistance":{
+         "type":"Float",
+         "default": "0.1"
+      },
+      "emitting":{
+         "type":"Bool",
+         "default": "true"
+      },
+      "is2D":{
+         "type":"Bool",
+         "default": "false"
+      },
+      "widthCurve":{
+         "type":"Float",
+         "array_count": 8,
+         "default": "1,0"
+      },
+      "widthCurveKeyCount":{
+         "type":"UInt32",
+         "default": "2"
+      },
+      "widthMultiplier":{
+         "type":"Float",
+         "default": "0.1"
+      },
+      "colorGradient":{
+         "type":"FVec4",
+         "array_count": 8
+      },
+      "colorGradientKeyCount":{
+         "type":"UInt32",
+         "default": "0"
+      },
+      "positions":{
+         "type":"FVec3",
+         "array_count": 64
+      },
+      "ages":{
+         "type":"Float",
+         "array_count": 64
+      },
+      "pointCount":{
+         "type":"UInt32",
+         "default": "0"
+      },
+      "material":{
+         "type":"resource::AssetProxy<resource::Material>"
+      },
+      "mesh":{
+         "type":"resource::AssetProxy<resource::Mesh>"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "primitive/fvec3.h",
+      "primitive/fvec4.h",
+      "resource/asset_proxy.h",
+      "resource/material.h",
+      "resource/mesh.h"
+   ]
+}

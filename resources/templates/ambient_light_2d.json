@@ -1,0 +1,17 @@
+{
+   "name":"AmbientLight2D",
+   "properties":{
+      "color":{
+         "type":"FVec3",
+         "default": "1,1,1"
+      },
+      "intensity":{
+         "type":"Float",
+         "default": "0.2"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "primitive/fvec3.h"
+   ]
+}

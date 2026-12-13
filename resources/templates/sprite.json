@@ -25,6 +25,14 @@
          "type":"Bool",
          "default": "false"
       },
+      "drawMode":{
+         "type":"UInt8",
+         "default": "0"
+      },
+      "size":{
+         "type":"FVec2",
+         "default": "0,0"
+      },
       "atlasAsset":{
          "type":"resource::AssetProxy<resource::SpriteAtlas>"
       },
@@ -38,13 +46,26 @@
       "spriteIndex":{
          "type":"Int32",
          "default": "-1"
+      },
+      "normalMap":{
+         "type":"Char",
+         "array_count": 128
+      },
+      "normalMapAsset":{
+         "type":"resource::AssetProxy<resource::Texture>"
+      },
+      "loadedNormalMapHash":{
+         "type":"UInt32",
+         "default": "0"
       }
    },
    "includes":[
       "platform/types.h",
+      "primitive/fvec2.h",
       "primitive/fvec4.h",
       "resource/asset_proxy.h",
       "resource/material.h",
-      "resource/sprite_atlas.h"
+      "resource/sprite_atlas.h",
+      "resource/texture.h"
    ]
 }

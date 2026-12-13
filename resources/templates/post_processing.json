@@ -1,0 +1,65 @@
+{
+   "name":"PostProcessing",
+   "properties":{
+      "enabled":{
+         "type":"Bool",
+         "default": "true"
+      },
+      "exposure":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "tonemapper":{
+         "type":"UInt32",
+         "default": "1"
+      },
+      "colorGradingLut":{
+         "type":"Char",
+         "array_count": 128
+      },
+      "colorGradingIntensity":{
+         "type":"Float",
+         "default": "1.0f"
+      },
+      "vignetteIntensity":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "vignetteSmoothness":{
+         "type":"Float",
+         "default": "0.5f"
+      },
+      "filmGrainIntensity":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "chromaticAberrationIntensity":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "bloomIntensity":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "bloomRadius":{
+         "type":"Float",
+         "default": "0.75f"
+      },
+      "bloomThreshold":{
+         "type":"Float",
+         "default": "0.0f"
+      },
+      "colorGradingLutAsset":{
+         "type":"resource::AssetProxy<resource::Texture>"
+      },
+      "loadedColorGradingLutHash":{
+         "type":"UInt32",
+         "default": "0"
+      }
+   },
+   "includes":[
+      "platform/types.h",
+      "resource/asset_proxy.h",
+      "resource/texture.h"
+   ]
+}

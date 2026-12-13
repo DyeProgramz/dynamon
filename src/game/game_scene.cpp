@@ -109,7 +109,7 @@ Bool MenuButton(ImDrawList *draw, const ImVec2 &center, const ImVec2 &size, cons
 }
 } // namespace
 
-GameScene::GameScene(ecs::Scene *target_scene) : ecs::ECSScene(target_scene) {}
+GameScene::GameScene(ecs::Scene *target_scene) : ecs::SceneRunner(target_scene) {}
 
 void GameScene::Setup()
 {
@@ -312,7 +312,7 @@ void GameScene::Update(const double elapsed_seconds)
             Setup();
         }
         ApplyCamera();
-        ecs::ECSScene::Update(elapsed_seconds);
+        ecs::SceneRunner::Update(elapsed_seconds);
         return;
     }
     const Float elapsed = std::min(static_cast<Float>(elapsed_seconds), 0.05f);
@@ -406,7 +406,7 @@ void GameScene::Update(const double elapsed_seconds)
     }
     ApplyCamera();
     input::EndFrame();
-    ecs::ECSScene::Update(elapsed_seconds);
+    ecs::SceneRunner::Update(elapsed_seconds);
 }
 
 // ---------------------------------------------------------------------------------------------

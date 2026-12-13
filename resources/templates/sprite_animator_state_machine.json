@@ -1,0 +1,16 @@
+{
+   "name":"SpriteAnimatorStateMachine",
+   "properties":{
+      "stateMachine":{
+         "type":"behaviour::FiniteStateMachine<graphics::SpriteAnimationState>"
+      },
+      "parameters":{
+         "type":"behaviour::BlackBoard"
+      }
+   },
+   "includes":[
+      "behaviour/black_board.h",
+      "behaviour/finite_state_machine.h",
+      "graphics/sprite_animation_state.h"
+   ]
+}

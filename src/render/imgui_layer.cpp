@@ -1,16 +1,10 @@
 #include "render/imgui_layer.h"
 
-#include "graphics/render_pass.h"
-#include "graphics/renderer.h"
-#include "input/manager.h"
-#include "input/mouse.h"
 #include "utils/logger.h"
-#include "window/window_manager.h"
 
 #include "compiled/warning_off.h"
 #include <imgui.h>
-#include <imgui_impl_opengl3.h>
-#include <chrono>
+#include <imgui_internal.h>
 #include <filesystem>
 #include <string>
 #include "compiled/warning_on.h"
@@ -20,13 +14,12 @@ namespace dynamon::render
 namespace
 {
 Bool ready = false;
-Bool frameStarted = false;
 Fonts fonts;
-std::chrono::steady_clock::time_point lastFrame;
 
 std::string FindFont(const char *file_name)
 {
     const std::string candidates[] = {
+        std::string("/game/fonts/") + file_name,  // web build mount
         std::string(DYNAMON_RESOURCE_DIR) + "/fonts/" + file_name,
         std::string("resources/fonts/") + file_name,
         std::string("/usr/share/fonts/truetype/dejavu/") + file_name,
@@ -93,88 +86,25 @@ void LoadFonts()
     fonts.title = io.Fonts->AddFontFromFileTTF(heavy.c_str(), 64.0f);
 }
 
-void FeedInput()
-{
-    ImGuiIO &io = ImGui::GetIO();
-    const IVec2 size = window::Manager::GetInstance()->GetWindowSize(0);
-    io.DisplaySize = ImVec2(static_cast<float>(size.x), static_cast<float>(size.y));
-    io.DisplayFramebufferScale = ImVec2(1.0f, 1.0f);
-
-    const auto now = std::chrono::steady_clock::now();
-    float delta = std::chrono::duration<float>(now - lastFrame).count();
-    lastFrame = now;
-    io.DeltaTime = delta > 0.0f && delta < 1.0f ? delta : 1.0f / 60.0f;
-
-    auto *input_manager = input::Manager::GetInstance();
-    if (input_manager == nullptr)
-    {
-        return;
-    }
-    if (auto mouse_opt = input_manager->GetMouse(0); mouse_opt.has_value())
-    {
-        const input::Mouse &mouse = *mouse_opt.value();
-        io.AddMousePosEvent(
-            static_cast<float>(mouse.currentPosition.x), static_cast<float>(mouse.currentPosition.y)
-        );
-        io.AddMouseButtonEvent(0, input::isButtonDown(mouse, input::MouseButton::Left));
-        io.AddMouseButtonEvent(1, input::isButtonDown(mouse, input::MouseButton::Right));
-        io.AddMouseButtonEvent(2, input::isButtonDown(mouse, input::MouseButton::Middle));
-        if (mouse.wheelDelta != 0.0f)
-        {
-            io.AddMouseWheelEvent(0.0f, mouse.wheelDelta);
-        }
-    }
-}
 } // namespace
 
 void InitializeImGui()
 {
-    if (ready)
+    // evogine creates the ImGui context, feeds it SDL input and draws it in its overlay
+    // pass; the game only adds its fonts and style once that context exists.
+    if (ready || ImGui::GetCurrentContext() == nullptr)
     {
         return;
     }
-    IMGUI_CHECKVERSION();
-    ImGui::CreateContext();
-    ImGuiIO &io = ImGui::GetIO();
-    io.IniFilename = nullptr;
-    io.BackendPlatformName = "dynamon_evogine";
     LoadFonts();
     ApplyStyle();
-    if (!ImGui_ImplOpenGL3_Init("#version 330"))
-    {
-        LOGERROR("ImGui OpenGL3 backend failed to initialize");
-        return;
-    }
-    lastFrame = std::chrono::steady_clock::now();
-
-    const graphics::RenderPass pass{
-        "DynamonImGuiPass", nullptr,
-        []()
-        {
-            ImGui_ImplOpenGL3_NewFrame();
-            FeedInput();
-            ImGui::NewFrame();
-            frameStarted = true;
-        },
-        [](const graphics::RenderQueue &, const graphics::Camera &, const graphics::SceneInfo &)
-        {
-            if (!frameStarted)
-            {
-                return;
-            }
-            frameStarted = false;
-            ImGui::Render();
-            ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-        },
-        false
-    };
-    graphics::Renderer::GetInstance()->AddRenderPass(pass);
     ready = true;
 }
 
 Bool IsImGuiReady()
 {
-    return ready && frameStarted;
+    // calls are valid only between the engine's NewFrame and Render
+    return ready && ImGui::GetCurrentContext() != nullptr && GImGui->WithinFrameScope;
 }
 
 const Fonts &GetFonts()

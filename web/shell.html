@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamon - Rift Valley Demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050b14; color: #dfefff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  #canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; background: #050b14; }
+  #loading h1 { margin: 0; font-size: 64px; letter-spacing: 6px; color: #6fdcff; }
+  #loading p { margin: 0; opacity: .8; }
+  #bar { width: 320px; height: 10px; border-radius: 5px; background: #13243a; overflow: hidden; }
+  #fill { width: 0%; height: 100%; background: #4fd0ff; transition: width .2s; }
+</style>
+</head>
+<body>
+<div id="loading">
+  <h1>DYNAMON</h1>
+  <p id="status">Loading...</p>
+  <div id="bar"><div id="fill"></div></div>
+</div>
+<canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+<script>
+var params = new URLSearchParams(window.location.search);
+var statusEl = document.getElementById('status');
+var fillEl = document.getElementById('fill');
+var Module = {
+  arguments: Array.from(params.keys()),
+  canvas: document.getElementById('canvas'),
+  setStatus: function (text) {
+    var m = text && text.match(/\((\d+(\.\d+)?)\/(\d+)\)/);
+    if (m) { fillEl.style.width = (100 * m[1] / m[3]) + '%'; }
+    if (text) { statusEl.textContent = text.replace(/\(.*\)/, ''); }
+  },
+  monitorRunDependencies: function (left) {
+    if (left === 0) { document.getElementById('loading').style.display = 'none'; }
+  },
+  onRuntimeInitialized: function () {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('canvas').focus();
+  }
+};
+// Stop the browser from scrolling or using shortcuts while playing
+window.addEventListener('keydown', function (e) {
+  if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab', 'F1'].indexOf(e.key) >= 0) { e.preventDefault(); }
+});
+document.getElementById('canvas').addEventListener('mousedown', function () { this.focus(); });
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>
